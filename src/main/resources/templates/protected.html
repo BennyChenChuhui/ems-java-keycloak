@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protected - Keycloak Integration</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 0 20px; background: #f5f5f5; }
+        .container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .info-card { background: #f8f9fa; padding: 20px; border-radius: 4px; margin: 15px 0; border-left: 4px solid #0066cc; }
+        .info-card label { font-weight: bold; color: #555; display: block; margin-bottom: 4px; }
+        .info-card span { color: #333; }
+        .btn { display: inline-block; padding: 12px 24px; margin: 8px 4px; border-radius: 4px; text-decoration: none; font-size: 16px; cursor: pointer; border: none; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-danger:hover { background: #c82333; }
+        .roles { margin-top: 10px; }
+        .role-badge { display: inline-block; background: #e9ecef; padding: 4px 12px; margin: 2px; border-radius: 12px; font-size: 14px; color: #495057; }
+        .nav { margin-bottom: 20px; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #0066cc; }
+        .token-area { word-break: break-all; font-size: 12px; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 4px; max-height: 150px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/home">Home</a>
+            <a href="/protected">Protected Page</a>
+            <a href="/admin">Admin Page</a>
+        </div>
+        <h1>Protected Page</h1>
+        <p>This page is only accessible to authenticated users.</p>
+
+        <div class="info-card">
+            <label>Username</label>
+            <span th:text="${username}">N/A</span>
+        </div>
+        <div class="info-card">
+            <label>Full Name</label>
+            <span th:text="${fullName}">N/A</span>
+        </div>
+        <div class="info-card">
+            <label>Email</label>
+            <span th:text="${email}">N/A</span>
+        </div>
+        <div class="info-card">
+            <label>Roles</label>
+            <div class="roles">
+                <span th:each="role : ${roles}" th:text="${role}" class="role-badge">ROLE</span>
+            </div>
+        </div>
+        <div class="info-card">
+            <label>ID Token</label>
+            <div class="token-area" th:text="${token}">token</div>
+        </div>
+
+        <form th:action="@{/logout}" method="post" style="margin-top: 20px;">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+    </div>
+</body>
+</html>

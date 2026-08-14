@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学科管理 - Education System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        .nav { margin-bottom: 20px; padding: 12px 0; border-bottom: 2px solid #0066cc; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav a { text-decoration: none; color: #0066cc; padding: 6px 12px; border-radius: 4px; }
+        .nav a:hover { background: #e8f0fe; }
+        .nav a.active { background: #0066cc; color: white; }
+        .btn-logout { background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+        .alert-success { background: #d4edda; border: 1px solid #c3e6cb; padding: 12px; border-radius: 4px; color: #155724; margin-bottom: 15px; }
+        .alert-error { background: #f8d7da; border: 1px solid #f5c6cb; padding: 12px; border-radius: 4px; color: #721c24; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        th { background: #f8f9fa; font-weight: 600; color: #495057; }
+        .add-form { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 25px; }
+        .add-form input { padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px; margin-right: 10px; }
+        .btn { padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; font-size: 14px; }
+        .btn-primary { background: #0066cc; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/home">首页</a>
+            <a href="/admin">管理面板</a>
+            <a href="/admin/users?role=student">用户管理</a>
+            <a href="/admin/subjects" class="active">学科管理</a>
+            <a href="/admin/grades">成绩查看</a>
+            <form th:action="@{/logout}" method="post" style="margin-left: auto;">
+                <button type="submit" class="btn-logout">退出登录</button>
+            </form>
+        </div>
+        <h1>学科管理</h1>
+
+        <div th:if="${success}" class="alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>学科名称</th>
+                    <th>描述</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="subject : ${subjects}">
+                    <td th:text="${subject.id}"></td>
+                    <td th:text="${subject.name}"></td>
+                    <td th:text="${subject.description}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="add-form">
+            <h2>添加学科</h2>
+            <form th:action="@{/admin/subjects}" method="post" style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <input type="text" name="name" required placeholder="学科名称">
+                <input type="text" name="description" placeholder="描述（可选）">
+                <button type="submit" class="btn btn-primary">添加</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

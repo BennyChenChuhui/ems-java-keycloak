@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理 - Education System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .nav { margin-bottom: 20px; padding: 12px 0; border-bottom: 2px solid #0066cc; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav a { text-decoration: none; color: #0066cc; padding: 6px 12px; border-radius: 4px; }
+        .nav a:hover { background: #e8f0fe; }
+        .nav a.active { background: #0066cc; color: white; }
+        .btn-logout { background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+        .tabs { display: flex; gap: 10px; margin: 20px 0; }
+        .tabs a { padding: 8px 20px; border-radius: 4px; text-decoration: none; color: #333; background: #e9ecef; }
+        .tabs a.active { background: #0066cc; color: white; }
+        .alert-success { background: #d4edda; border: 1px solid #c3e6cb; padding: 12px; border-radius: 4px; color: #155724; margin-bottom: 15px; }
+        .alert-error { background: #f8d7da; border: 1px solid #f5c6cb; padding: 12px; border-radius: 4px; color: #721c24; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        th { background: #f8f9fa; font-weight: 600; color: #495057; }
+        tr:hover { background: #f8f9fa; }
+        .btn { display: inline-block; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-size: 14px; }
+        .btn-primary { background: #0066cc; color: white; }
+        .empty { text-align: center; padding: 40px; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/home">首页</a>
+            <a href="/admin">管理面板</a>
+            <a href="/admin/users?role=student" class="active">用户管理</a>
+            <a href="/admin/subjects">学科管理</a>
+            <a href="/admin/grades">成绩查看</a>
+            <form th:action="@{/logout}" method="post" style="margin-left: auto;">
+                <button type="submit" class="btn-logout">退出登录</button>
+            </form>
+        </div>
+        <h1>用户管理</h1>
+
+        <div th:if="${success}" class="alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="tabs">
+                <a href="/admin/users?role=student" th:classappend="${currentRole == 'student'} ? 'active'">学生</a>
+                <a href="/admin/users?role=teacher" th:classappend="${currentRole == 'teacher'} ? 'active'">教师</a>
+            </div>
+            <a href="/admin/users/create" class="btn btn-primary">+ 创建用户</a>
+        </div>
+
+        <table th:if="${!users.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>用户名</th>
+                    <th>姓</th>
+                    <th>名</th>
+                    <th>邮箱</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.username}"></td>
+                    <td th:text="${user.lastName}"></td>
+                    <td th:text="${user.firstName}"></td>
+                    <td th:text="${user.email}"></td>
+                    <td>
+                        <a th:href="@{/teacher/students/{id}(id=${user.id})}" class="btn btn-primary" style="font-size:12px; padding:4px 10px;">查看详情</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div th:if="${users.isEmpty()}" class="empty">
+            <p>暂无<span th:text="${currentRole == 'student'} ? '学生' : '教师'">用户</span>记录</p>
+        </div>
+    </div>
+</body>
+</html>

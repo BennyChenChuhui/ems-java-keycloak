@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理面板 - Education System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 5px; }
+        .subtitle { color: #666; margin-bottom: 25px; }
+        .nav { margin-bottom: 20px; padding: 12px 0; border-bottom: 2px solid #0066cc; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav a { text-decoration: none; color: #0066cc; padding: 6px 12px; border-radius: 4px; }
+        .nav a:hover { background: #e8f0fe; }
+        .nav a.active { background: #0066cc; color: white; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 25px 0; }
+        .stat-card { background: #f8f9fa; padding: 25px; border-radius: 8px; text-align: center; border-left: 4px solid #0066cc; }
+        .stat-card .number { font-size: 36px; font-weight: bold; color: #0066cc; }
+        .stat-card .label { color: #666; margin-top: 5px; }
+        .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 25px; }
+        .action-card { display: block; padding: 20px; background: #f8f9fa; border-radius: 8px; text-decoration: none; color: #333; border: 1px solid #dee2e6; transition: all 0.2s; }
+        .action-card:hover { border-color: #0066cc; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .action-card h3 { margin: 0 0 8px 0; color: #0066cc; }
+        .action-card p { margin: 0; color: #666; font-size: 14px; }
+        .btn-logout { background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/home">首页</a>
+            <a href="/admin" class="active">管理面板</a>
+            <a href="/admin/users?role=student">用户管理</a>
+            <a href="/admin/subjects">学科管理</a>
+            <a href="/admin/grades">成绩查看</a>
+            <form th:action="@{/logout}" method="post" style="margin-left: auto;">
+                <button type="submit" class="btn-logout">退出登录</button>
+            </form>
+        </div>
+        <h1>系统管理面板</h1>
+        <p class="subtitle">欢迎, <span th:text="${username}">admin</span>！您拥有系统管理员权限。</p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" th:text="${studentCount}">0</div>
+                <div class="label">学生数量</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" th:text="${teacherCount}">0</div>
+                <div class="label">教师数量</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" th:text="${subjectCount}">0</div>
+                <div class="label">学科数量</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" th:text="${gradeCount}">0</div>
+                <div class="label">成绩记录</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="/admin/users/create" class="action-card">
+                <h3>创建用户</h3>
+                <p>创建新的学生或教师账号</p>
+            </a>
+            <a href="/admin/users?role=student" class="action-card">
+                <h3>学生列表</h3>
+                <p>查看和管理所有学生</p>
+            </a>
+            <a href="/admin/users?role=teacher" class="action-card">
+                <h3>教师列表</h3>
+                <p>查看和管理所有教师</p>
+            </a>
+            <a href="/admin/subjects" class="action-card">
+                <h3>学科管理</h3>
+                <p>管理学科信息</p>
+            </a>
+            <a href="/admin/grades" class="action-card">
+                <h3>成绩管理</h3>
+                <p>查看所有成绩记录</p>
+            </a>
+            <a href="/teacher/scores/create" class="action-card">
+                <h3>录入成绩</h3>
+                <p>为学生录入学科成绩</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

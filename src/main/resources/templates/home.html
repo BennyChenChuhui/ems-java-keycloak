@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education System - Keycloak Integration</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 0 20px; background: #f5f5f5; }
+        .container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .btn { display: inline-block; padding: 12px 24px; margin: 8px 4px; border-radius: 4px; text-decoration: none; font-size: 16px; cursor: pointer; border: none; }
+        .btn-primary { background: #0066cc; color: white; }
+        .btn-primary:hover { background: #0052a3; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #218838; }
+        .btn-danger { background: #dc3545; color: white; }
+        .nav { margin-bottom: 20px; padding: 10px 0; border-bottom: 1px solid #eee; display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav a { text-decoration: none; color: #0066cc; padding: 6px 12px; border-radius: 4px; }
+        .nav a:hover { background: #e8f0fe; }
+        .feature-list { margin: 20px 0; padding: 0; }
+        .feature-list li { margin: 8px 0; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/home">首页</a>
+            <span sec:authorize="isAuthenticated()">
+                <a href="/dashboard">我的面板</a>
+            </span>
+        </div>
+        <h1>Education Management System</h1>
+        <p>基于 Spring Boot + Red Hat Build of Keycloak 的教育管理系统</p>
+
+        <ul class="feature-list">
+            <li><strong>系统管理员</strong> - 创建和管理教师、学生账号，管理学科，查看所有成绩</li>
+            <li><strong>教师</strong> - 查看学生资料，录入和查看学科成绩</li>
+            <li><strong>学生</strong> - 查看个人资料和学科成绩</li>
+        </ul>
+
+        <div sec:authorize="isAnonymous()">
+            <p>请登录以访问系统。</p>
+            <a href="/oauth2/authorization/keycloak" class="btn btn-primary">通过 Keycloak 登录</a>
+        </div>
+
+        <div sec:authorize="isAuthenticated()">
+            <p>欢迎, <span sec:authentication="name">User</span>！您已登录。</p>
+            <a href="/dashboard" class="btn btn-success">进入系统</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-danger">退出登录</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
